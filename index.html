@@ -243,7 +243,7 @@
       <span class="go">›</span>
     </a>
 
-    <a class="btn dl in" style="--i:4" href="https://github.com/vladimirphoto/jonny-chat-tiktok/releases/latest/download/EchoChat-LIVE-Setup.exe" rel="noopener">
+    <a class="btn dl in" id="dl" style="--i:4" href="https://github.com/vladimirphoto/jonny-chat-tiktok/releases/latest/download/EchoChat-LIVE-Setup.exe" rel="noopener">
       <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1zM5 19a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1z"/></svg></span>
       <span class="t"><b>Скачать ЭхоЧат</b><small>Для Windows · есть бесплатная версия</small></span>
       <span class="go">↓</span>
@@ -338,10 +338,28 @@
   var kaspi=document.getElementById('kaspi'),toast=document.getElementById('toast');
   kaspi.addEventListener('click',function(){
     var num=kaspi.getAttribute('data-copy');
-    function done(){toast.classList.add('show');setTimeout(function(){toast.classList.remove('show')},2200)}
+    function done(){toast.textContent='Номер Каспи скопирован';toast.classList.add('show');setTimeout(function(){toast.classList.remove('show')},2200)}
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(num).then(done,done)}
     else{var t=document.createElement('textarea');t.value=num;document.body.appendChild(t);t.select();
       try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);done()}
+  });
+
+  // Скачать (.exe только для Windows): на телефоне не качаем, а копируем ссылку
+  var dl=document.getElementById('dl');
+  dl.addEventListener('click',function(e){
+    var ua=navigator.userAgent||'';
+    var mobile=/iPhone|iPad|iPod|Android/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    if(!mobile)return;
+    e.preventDefault();
+    var link=dl.href;
+    function done(){
+      toast.textContent='ЭхоЧат — для Windows. Ссылка скопирована, открой её на ПК';
+      toast.classList.add('show');
+      setTimeout(function(){toast.classList.remove('show')},3500);
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(link).then(done,done)}
+    else{var t=document.createElement('textarea');t.value=link;document.body.appendChild(t);t.select();
+      try{document.execCommand('copy')}catch(e2){}document.body.removeChild(t);done()}
   });
 </script>
 </body>

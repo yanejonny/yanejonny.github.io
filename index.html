@@ -18,17 +18,26 @@
     --glass:rgba(255,255,255,.07); --line:rgba(255,255,255,.12);
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+  html{
+    -webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;
+    min-height:100%;
+    background:
+      radial-gradient(60vmax 60vmax at 0% 0%,rgba(123,104,248,.45),transparent 70%),
+      radial-gradient(60vmax 60vmax at 100% 20%,rgba(254,44,85,.30),transparent 70%),
+      radial-gradient(60vmax 60vmax at 20% 100%,rgba(37,244,238,.25),transparent 70%),
+      var(--bg);
+    background-attachment:fixed;
+  }
   body{
     min-height:100vh;min-height:100dvh;
     font-family:-apple-system,"SF Pro Display","Segoe UI",Roboto,Inter,system-ui,sans-serif;
-    color:var(--text);background:var(--bg);
+    color:var(--text);background:transparent;
     display:flex;justify-content:center;overflow-x:hidden;
     padding:max(36px,env(safe-area-inset-top)) 16px max(48px,env(safe-area-inset-bottom));
   }
 
   /* ---------- ФОН ---------- */
-  .bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:var(--bg)}
+  .bg{position:fixed;left:0;right:0;top:-120px;bottom:-120px;z-index:-1;overflow:hidden;background:transparent}
   .bg i{
     position:absolute;width:70vmax;height:70vmax;border-radius:50%;
     filter:blur(70px);opacity:.5;will-change:transform;
@@ -166,6 +175,8 @@
   }
   .new i{width:7px;height:7px;border-radius:50%;background:#3dff8b}
 
+  .dl{background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.05));border-color:rgba(255,255,255,.28);box-shadow:0 8px 26px rgba(0,0,0,.3)}
+  .dl .ico{background:linear-gradient(135deg,#25f4ee,#7b68f8)}
   .da{background:linear-gradient(135deg,#ffa133,#ff6a00);border-color:transparent;box-shadow:0 8px 26px rgba(255,122,0,.3)}
   .kaspi{background:linear-gradient(135deg,#f0463f,#c42222);border-color:transparent;box-shadow:0 8px 26px rgba(230,50,50,.3)}
 
@@ -237,8 +248,14 @@
     <a class="btn main-btn" style="--i:3;opacity:0;animation-delay:240ms,0s" href="https://echochatlive.github.io/" target="_blank" rel="noopener">
       <span class="new"><i></i>НОВОЕ</span>
       <span class="eq-logo" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
-      <span class="t"><b>ЭхоЧат LIVE</b><small>Ваш чат заговорит — озвучка чата для 4 платформ TikTok, Twitch, Kick и YouTube в одной ленте</small></span>
+      <span class="t"><b>ЭхоЧат LIVE</b><small>Ваш чат заговорит — озвучка чата TikTok и Twitch</small></span>
       <span class="go">›</span>
+    </a>
+
+    <a class="btn dl in" style="--i:4" href="https://github.com/vladimirphoto/jonny-chat-tiktok/releases/latest/download/EchoChat-LIVE-Setup.exe" rel="noopener">
+      <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1zM5 19a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1z"/></svg></span>
+      <span class="t"><b>Скачать ЭхоЧат</b><small>Для Windows · есть бесплатная версия</small></span>
+      <span class="go">↓</span>
     </a>
   </div>
 

@@ -18,26 +18,17 @@
     --glass:rgba(255,255,255,.07); --line:rgba(255,255,255,.12);
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{
-    -webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;
-    min-height:100%;
-    background:
-      radial-gradient(60vmax 60vmax at 0% 0%,rgba(123,104,248,.45),transparent 70%),
-      radial-gradient(60vmax 60vmax at 100% 20%,rgba(254,44,85,.30),transparent 70%),
-      radial-gradient(60vmax 60vmax at 20% 100%,rgba(37,244,238,.25),transparent 70%),
-      var(--bg);
-    background-attachment:fixed;
-  }
+  html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
   body{
     min-height:100vh;min-height:100dvh;
     font-family:-apple-system,"SF Pro Display","Segoe UI",Roboto,Inter,system-ui,sans-serif;
-    color:var(--text);background:transparent;
+    color:var(--text);background:var(--bg);
     display:flex;justify-content:center;overflow-x:hidden;
     padding:max(36px,env(safe-area-inset-top)) 16px max(48px,env(safe-area-inset-bottom));
   }
 
   /* ---------- ФОН ---------- */
-  .bg{position:fixed;left:0;right:0;top:-120px;bottom:-120px;z-index:-1;overflow:hidden;background:transparent}
+  .bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:var(--bg)}
   .bg i{
     position:absolute;width:70vmax;height:70vmax;border-radius:50%;
     filter:blur(70px);opacity:.5;will-change:transform;

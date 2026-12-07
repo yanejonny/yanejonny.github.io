@@ -253,7 +253,7 @@
       <span class="t"><b>Скачать ЭхоЧат</b><small>Для Windows · есть бесплатная версия</small></span>
       <span class="go">↓</span>
     </a>
-    <a class="btn dl dl-and in" id="dl-android" style="--i:4" href="https://github.com/vladimirphoto/jonny-chat-tiktok/releases/download/android-v2.1.4/EchoChat-android-2.1.4.apk" rel="noopener">
+    <a class="btn dl dl-and in" id="dl-android" style="--i:4" href="https://github.com/vladimirphoto/jonny-chat-tiktok/releases/download/android-v2.1.5/EchoChat-android-2.1.5.apk" rel="noopener">
       <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 9.2l1.7-2.9a.4.4 0 0 0-.7-.4l-1.7 3a10.3 10.3 0 0 0-8.6 0l-1.7-3a.4.4 0 0 0-.7.4l1.7 2.9A9.4 9.4 0 0 0 3 17h18a9.4 9.4 0 0 0-3.5-7.8zM8.5 14.6a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm7 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
       <span class="t"><b>Скачать для Android</b><small>Приложение ЭхоЧат · APK</small></span>
       <span class="go">↓</span>
@@ -357,7 +357,7 @@
   // Android: ссылка на APK самого свежего релиза android-vX.Y.Z (в разметке запасная версия)
   (function(){var l=document.getElementById('dl-android');if(!l||!window.fetch)return;
     fetch('https://api.github.com/repos/vladimirphoto/jonny-chat-tiktok/releases?per_page=30',{headers:{Accept:'application/vnd.github+json'}}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
-      var r=(j||[]).filter(function(x){return /^android-v\d/.test(x.tag_name)&&!x.draft&&!x.prerelease})[0];if(!r)return;
+      var r=(j||[]).filter(function(x){return /^android-v\d/.test(x.tag_name)&&!x.draft&&!x.prerelease}).sort(function(x,y){var p=x.tag_name.slice(9).split('.'),q=y.tag_name.slice(9).split('.');for(var i=0;i<3;i++){var d=(+q[i]||0)-(+p[i]||0);if(d)return d}return 0})[0];if(!r)return;
       var a=(r.assets||[]).filter(function(x){return /\.apk$/i.test(x.name)})[0];if(a)l.href=a.browser_download_url}).catch(function(){});
   })();
 

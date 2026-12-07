@@ -10,6 +10,10 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="avatar.png">
 <meta name="theme-color" content="#07070f">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
   :root{
     --bg:#07070f;
@@ -168,6 +172,7 @@
 
   .dl{background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.05));border-color:rgba(255,255,255,.28);box-shadow:0 8px 26px rgba(0,0,0,.3)}
   .dl .ico{background:linear-gradient(135deg,#25f4ee,#7b68f8)}
+  .dl-and .ico{background:linear-gradient(135deg,#3ddc84,#1fa860)}
   .da{background:linear-gradient(135deg,#ffa133,#ff6a00);border-color:transparent;box-shadow:0 8px 26px rgba(255,122,0,.3)}
   .kaspi{background:linear-gradient(135deg,#f0463f,#c42222);border-color:transparent;box-shadow:0 8px 26px rgba(230,50,50,.3)}
 
@@ -246,6 +251,11 @@
     <a class="btn dl in" id="dl" style="--i:4" href="https://github.com/vladimirphoto/jonny-chat-tiktok/releases/latest/download/EchoChat-LIVE-Setup.exe" rel="noopener">
       <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1zM5 19a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1z"/></svg></span>
       <span class="t"><b>Скачать ЭхоЧат</b><small>Для Windows · есть бесплатная версия</small></span>
+      <span class="go">↓</span>
+    </a>
+    <a class="btn dl dl-and in" id="dl-android" style="--i:4" href="https://github.com/vladimirphoto/jonny-chat-tiktok/releases/download/android-v2.1.4/EchoChat-android-2.1.4.apk" rel="noopener">
+      <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 9.2l1.7-2.9a.4.4 0 0 0-.7-.4l-1.7 3a10.3 10.3 0 0 0-8.6 0l-1.7-3a.4.4 0 0 0-.7.4l1.7 2.9A9.4 9.4 0 0 0 3 17h18a9.4 9.4 0 0 0-3.5-7.8zM8.5 14.6a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm7 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+      <span class="t"><b>Скачать для Android</b><small>Приложение ЭхоЧат · APK</small></span>
       <span class="go">↓</span>
     </a>
   </div>
@@ -343,6 +353,13 @@
     else{var t=document.createElement('textarea');t.value=num;document.body.appendChild(t);t.select();
       try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);done()}
   });
+
+  // Android: ссылка на APK самого свежего релиза android-vX.Y.Z (в разметке запасная версия)
+  (function(){var l=document.getElementById('dl-android');if(!l||!window.fetch)return;
+    fetch('https://api.github.com/repos/vladimirphoto/jonny-chat-tiktok/releases?per_page=30',{headers:{Accept:'application/vnd.github+json'}}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+      var r=(j||[]).filter(function(x){return /^android-v\d/.test(x.tag_name)&&!x.draft&&!x.prerelease})[0];if(!r)return;
+      var a=(r.assets||[]).filter(function(x){return /\.apk$/i.test(x.name)})[0];if(a)l.href=a.browser_download_url}).catch(function(){});
+  })();
 
   // Скачать (.exe только для Windows): на телефоне не качаем, а копируем ссылку
   var dl=document.getElementById('dl');
